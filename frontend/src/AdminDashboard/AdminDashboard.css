@@ -1,0 +1,396 @@
+/*
+  AdminDashboard.css - Refined Styles
+  A modern, clean, and responsive design for the admin dashboard.
+  - Utilizes CSS variables for easy theming and consistency.
+  - Improves layout and spacing for better readability.
+  - Enhances responsiveness for various screen sizes.
+*/
+
+/* ===== CSS Variables (for easy theme customization) ===== */
+:root {
+  --primary-color: #2563eb;
+  --secondary-color: #1e40af;
+  --text-color-primary: #1e293b;
+  --text-color-secondary: #64748b;
+  --text-color-light: #94a3b8;
+  --bg-color-primary: #f8fafc;
+  --bg-color-card: #ffffff;
+  --border-color: #e2e8f0;
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.12);
+  --success-color: #22c55e;
+  --danger-color: #ef4444;
+  --info-color: #9333ea;
+}
+
+/* ===== General Layout & Typography ===== */
+.admin-dashboard-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+  font-family: 'Inter', 'Roboto', sans-serif;
+  color: var(--text-color-primary);
+  background-color: var(--bg-color-primary);
+}
+
+.dashboard-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.dashboard-header h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.5px;
+}
+
+.dashboard-header .subtitle {
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  color: var(--text-color-secondary);
+}
+
+.adsection-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.adsection-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  color: var(--text-color-primary);
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-color-primary);
+  margin-bottom: 1.5rem;
+}
+
+.empty-state {
+  color: var(--text-color-light);
+  font-style: italic;
+  text-align: center;
+  padding: 2rem;
+  font-size: 1rem;
+}
+
+/* ===== Reusable Card Styles ===== */
+.stat-card, .activity-table-card, .chart-card, .alerts-card {
+  background: var(--bg-color-card);
+  border-radius: 14px;
+  box-shadow: var(--shadow-md);
+  padding: 2rem;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease;
+}
+
+/* ===== Overview Stats Section ===== */
+.overview-stats-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.75rem;
+  margin-bottom: 3rem;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  cursor: pointer;
+}
+
+.stat-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+.stat-icon-wrapper {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.75rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.stat-icon-wrapper.blue { background-color: var(--primary-color); }
+.stat-icon-wrapper.green { background-color: var(--success-color); }
+.stat-icon-wrapper.purple { background-color: var(--info-color); }
+
+.stat-content h2 {
+  font-size: clamp(1.75rem, 4vw, 2.8rem);
+  font-weight: 700;
+  margin: 0;
+}
+
+.stat-content p {
+  font-size: 1rem;
+  color: var(--text-color-secondary);
+  margin: 0;
+}
+
+/* ===== Activity Tables Section ===== */
+.recent-activity-section {
+  margin-bottom: 3rem;
+}
+
+.activity-tables-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 1.75rem;
+}
+
+.activity-table-card {
+  padding: 2rem;
+}
+
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.activity-table-card table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.activity-table-card th,
+.activity-table-card td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.activity-table-card th {
+  background: var(--bg-color-primary);
+  font-weight: 600;
+  color: var(--text-color-secondary);
+  white-space: nowrap;
+}
+
+.activity-table-card td {
+  color: var(--text-color-primary);
+  white-space: nowrap;
+}
+
+.activity-table-card tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.activity-table-card tbody tr:hover {
+  background: var(--bg-color-primary);
+  cursor: pointer;
+}
+
+/* ===== Analytics Charts Section ===== */
+.analytics-charts-section {
+  margin-bottom: 3rem;
+}
+
+.charts-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 1.75rem;
+}
+
+.chart-card {
+  padding: 2rem;
+  height: 400px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-wrapper {
+  flex-grow: 1;
+  position: relative;
+}
+
+/* ===== System Alerts Section ===== */
+.system-alerts-section {
+  margin-bottom: 3rem;
+}
+
+.alerts-card {
+  padding: 2rem;
+}
+
+.alerts-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.alert-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border-color);
+  gap: 1rem;
+}
+
+.alert-item:last-child { border-bottom: none; }
+
+.alert-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex-grow: 1;
+}
+
+.alert-message {
+  font-size: 1rem;
+  color: var(--text-color-primary);
+  font-weight: 500;
+}
+
+.alert-time {
+  color: var(--text-color-light);
+  font-size: 0.85rem;
+}
+
+.alert-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.accept-button,
+.reject-button {
+  border: none;
+  padding: 0.6rem 1.25rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.accept-button {
+  background-color: var(--success-color);
+  color: #fff;
+}
+.accept-button:hover {
+  background-color: #16a34a;
+  transform: translateY(-2px);
+}
+
+.reject-button {
+  background-color: var(--danger-color);
+  color: #fff;
+}
+.reject-button:hover {
+  background-color: #dc2626;
+  transform: translateY(-2px);
+}
+
+/* ===== Loading & Error States ===== */
+.loading-container,
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 70vh;
+  text-align: center;
+}
+
+.spinner {
+  border: 4px solid var(--border-color);
+  border-top: 4px solid var(--primary-color);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1.5rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.retry-button {
+  background-color: var(--primary-color);
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.75rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-top: 1.5rem;
+  transition: background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.retry-button:hover {
+  background-color: var(--secondary-color);
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 1024px) {
+  .overview-stats-section, .charts-container, .activity-tables-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .stat-card {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-dashboard-container {
+    padding: 1.5rem 1rem;
+  }
+  
+  .dashboard-header {
+    margin-bottom: 2.5rem;
+  }
+  
+  .stat-card, .activity-table-card, .chart-card, .alerts-card {
+    padding: 1.5rem;
+  }
+  
+  .card-title {
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+  }
+
+  .activity-table-card table {
+    font-size: 0.85rem;
+  }
+  
+  .activity-table-card th, .activity-table-card td {
+    padding: 0.75rem;
+  }
+
+  .alert-actions {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .accept-button, .reject-button {
+    width: 100%;
+    text-align: center;
+    padding: 0.6rem;
+  }
+}

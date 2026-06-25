@@ -1,0 +1,211 @@
+/* ===== Page Background ===== */
+.report-form-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  background: linear-gradient(135deg, #f0f4ff 0%, #e2e8f0 100%);
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+/* ===== Form Card ===== */
+.report-issue-form {
+  position: relative;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  max-width: 720px;
+  width: 100%;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  animation: fadeUp 0.6s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Back Button ===== */
+.back-button {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  background: #f1f5f9;
+  border: none;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1rem;
+  cursor: pointer;
+  color: #475569;
+  transition: all 0.25s ease;
+}
+
+.back-button:hover {
+  background: #e0e7ff;
+  color: #1e3a8a;
+  transform: scale(1.1);
+}
+
+/* ===== Header ===== */
+.form-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.report-issue-form h2 {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 0.5rem;
+}
+
+.report-issue-form p {
+  font-size: clamp(0.9rem, 2vw, 1rem);
+  color: #64748b;
+}
+
+.divider {
+  border: none;
+  height: 1px;
+  background: #e2e8f0;
+  margin: 1.5rem 0;
+}
+
+/* ===== Form Groups ===== */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.report-issue-form label {
+  display: block;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+/* ===== Inputs / Textarea / Select ===== */
+.report-issue-form input[type="text"],
+.report-issue-form textarea,
+.report-issue-form select,
+.report-issue-form input[type="file"] {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f9fafb;
+  font-size: 0.95rem;
+  color: #1e293b;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.report-issue-form input:focus,
+.report-issue-form textarea:focus,
+.report-issue-form select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.report-issue-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* ===== Map ===== */
+.map-container {
+  height: clamp(260px, 40vw, 350px);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  margin-top: 0.5rem;
+}
+
+.coordinates {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: #475569;
+  font-weight: 500;
+}
+
+/* ===== Image Upload & Preview ===== */
+.image-preview {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.image-preview img {
+  max-width: 100%;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+  transition: transform 0.25s ease;
+}
+
+.image-preview img:hover {
+  transform: scale(1.02);
+}
+
+/* ===== Submit Button ===== */
+.report-issue-form button[type="submit"] {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  font-size: 1rem;
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1.5rem;
+  box-shadow: 0 8px 20px rgba(30, 64, 175, 0.25);
+}
+
+.report-issue-form button[type="submit"]:hover {
+  background: linear-gradient(135deg, #1e40af, #1e3a8a);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(30, 64, 175, 0.35);
+}
+
+.report-issue-form button[type="submit"]:disabled {
+  background: #94a3b8;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* ===== Error Message ===== */
+.error-message {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-weight: 500;
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0% { transform: translateX(-4px); }
+  25% { transform: translateX(4px); }
+  50% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+  100% { transform: translateX(0); }
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 768px) {
+  .report-issue-form { padding: 1.5rem; }
+  .back-button { width: 38px; height: 38px; }
+}

@@ -1,0 +1,250 @@
+/* ===== General Container ===== */
+.update-form-container {
+  padding: 3rem 1.5rem;
+  background-color: #f1f5f9; /* Clean, soft background */
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ===== Form Card ===== */
+.update-issue-form {
+  position: relative;
+  background-color: #ffffff;
+  max-width: 720px;
+  width: 100%;
+  padding: clamp(2rem, 5vw, 3rem);
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.update-issue-form:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+}
+
+/* ===== Back Button ===== */
+.back-button {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  background: #f0f4f8;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #64748b;
+  transition: all 0.2s ease;
+}
+
+.back-button:hover {
+  background: #e2e8f0;
+  color: #1e293b;
+  transform: scale(1.15);
+}
+
+/* ===== Form Header ===== */
+.form-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.update-issue-form h2 {
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  font-weight: 800;
+  color: #1e293b;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.5px;
+}
+
+.update-issue-form p {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  color: #64748b;
+  line-height: 1.6;
+}
+
+/* ===== Form Elements ===== */
+.form-group {
+  margin-bottom: 1.75rem;
+}
+
+.update-issue-form label {
+  display: block;
+  font-weight: 600;
+  color: #334155;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.update-issue-form input[type="text"],
+.update-issue-form textarea,
+.update-issue-form select,
+.update-issue-form input[type="file"] {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background-color: #f8fafc;
+  font-size: 1rem;
+  color: #1e293b;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  box-sizing: border-box;
+}
+
+.update-issue-form input[type="text"]:focus,
+.update-issue-form textarea:focus,
+.update-issue-form select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.update-issue-form textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+/* ===== Map Styling ===== */
+.map-container {
+  height: clamp(280px, 40vw, 380px);
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 0.5rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.map-container .leaflet-container {
+  height: 100%;
+  width: 100%;
+  border-radius: 12px;
+}
+
+.coordinates {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* ===== Image Preview ===== */
+.image-preview {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.image-preview img {
+  width: 95%;
+  max-width: 320px;
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin: 0 auto;
+}
+
+.image-preview img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* ===== Buttons ===== */
+.form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.update-issue-form button[type="submit"],
+.update-issue-form .delete-btn {
+  width: 100%;
+  padding: 15px 22px;
+  font-size: 1.05rem;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.update-issue-form button[type="submit"] {
+  background: #2563eb;
+}
+
+.update-issue-form button[type="submit"]:hover {
+  background: #1e40af;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.35);
+}
+
+.update-issue-form .delete-btn {
+  background: #dc2626;
+}
+
+.update-issue-form .delete-btn:hover {
+  background: #b91c1c;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(220, 38, 38, 0.35);
+}
+
+.update-issue-form button:disabled {
+  background-color: #94a3b8;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ===== Messages ===== */
+.error-message,
+.warning-message {
+  padding: 14px;
+  border-radius: 12px;
+  margin-bottom: 1.75rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+.error-message {
+  color: #dc2626;
+  background-color: #fee2e2;
+  border: 1px solid #fca5a5;
+}
+
+.warning-message {
+  color: #92400e;
+  background-color: #fffbeb;
+  border: 1px solid #fcd34d;
+}
+
+/* ===== Responsive ===== */
+@media (min-width: 768px) {
+  .form-actions {
+    flex-direction: row;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .update-issue-form {
+    padding: 1.5rem;
+  }
+
+  .back-button {
+    top: 1rem;
+    left: 1rem;
+  }
+}

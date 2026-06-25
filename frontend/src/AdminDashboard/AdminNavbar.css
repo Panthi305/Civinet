@@ -1,0 +1,164 @@
+:root {
+  --admin-bg-1: #1e3a8a;
+  --admin-bg-2: #162f6a;
+  --admin-text: #e0e7ff;
+  --admin-hover: #ffffff;
+  --admin-accent: #2563eb;
+  --admin-logout-bg: #ef4444;
+  --admin-logout-hover: #dc2626;
+  --admin-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Navbar Container */
+.adminnav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, var(--admin-bg-1), var(--admin-bg-2));
+  padding: 1rem clamp(1rem, 5vw, 3rem);
+  box-shadow: var(--admin-shadow);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Logo */
+.adminnav__brand a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #fff;
+}
+.adminnav__brand a span {
+  transition: color 0.3s ease;
+}
+.adminnav__brand a:hover span {
+  color: var(--admin-hover);
+}
+
+/* Links */
+.adminnav__links {
+  display: flex;
+  list-style: none;
+  gap: clamp(1.2rem, 3vw, 2rem);
+  margin: 0;
+  padding: 0;
+}
+
+.adminnav__links li a {
+  position: relative;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--admin-text);
+  transition: color 0.3s ease, transform 0.2s ease;
+  padding: 0.25rem 0;
+}
+
+.adminnav__links li a::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--admin-accent);
+  transition: width 0.3s ease;
+}
+.adminnav__links li a:hover {
+  color: var(--admin-hover);
+  transform: translateY(-2px);
+}
+.adminnav__links li a:hover::after {
+  width: 100%;
+}
+
+/* Logout Button */
+.adminnav__logout-btn {
+  background: var(--admin-logout-bg);
+  border: none;
+  padding: 0.6rem 1.3rem;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+.adminnav__logout-btn:hover {
+  background: var(--admin-logout-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Hamburger */
+.adminnav__toggle {
+  display: none;
+  font-size: 1.6rem;
+  cursor: pointer;
+  color: var(--admin-text);
+}
+
+/* Desktop & Mobile visibility */
+.mobile-only {
+  display: none;
+}
+.desktop-only {
+  display: inline-block;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .adminnav {
+    flex-wrap: wrap;
+  }
+
+  .adminnav__toggle {
+    display: block;
+  }
+
+  .adminnav__links {
+    flex-direction: column;
+    width: 100%;
+    text-align: center;
+    background: var(--admin-bg-1);
+    position: absolute;
+    top: 100%;
+    left: 0;
+    transform: translateY(-200%);
+    transition: transform 0.4s ease-in-out;
+    box-shadow: inset 0 5px 10px rgba(0, 0, 0, 0.2);
+  }
+  .adminnav__links.open {
+    transform: translateY(0);
+  }
+
+  .adminnav__links li {
+    padding: 1rem 0;
+  }
+  .adminnav__links li a {
+    font-size: 1.1rem;
+  }
+
+  .adminnav__actions {
+    display: none;
+  }
+
+  .mobile-only {
+    display: block;
+    margin: 1rem auto;
+    width: 80%;
+    padding: 1rem;
+    font-size: 1rem;
+  }
+  .desktop-only {
+    display: none;
+  }
+}

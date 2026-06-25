@@ -1,0 +1,163 @@
+:root {
+  --nav-bg-1: #1e2942;
+  --nav-bg-2: #13284a;
+  --nav-text: #e2e8f0;
+  --nav-hover: #ffffff;
+  --nav-accent: #2563eb;
+  --logout-bg: #ef4444;
+  --logout-hover: #dc2626;
+  --nav-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Navbar Container */
+.dashnav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, var(--nav-bg-1), var(--nav-bg-2));
+  padding: 1rem clamp(1rem, 5vw, 3rem);
+  box-shadow: var(--nav-shadow);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Brand / Logo */
+.dashnav__brand {
+  cursor: pointer;
+}
+.dashnav__brand h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  color: white;
+  letter-spacing: -0.05rem;
+  transition: color 0.3s ease;
+}
+
+/* Menu Links */
+.dashnav__links {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.dashnav__links li a {
+  text-decoration: none;
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  font-weight: 500;
+  color: white;
+  transition: color 0.3s ease, transform 0.2s ease;
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+.dashnav__links li a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--nav-accent);
+  transition: width 0.3s ease;
+}
+
+.dashnav__links li a:hover {
+  color: var(--nav-hover);
+  transform: translateY(-2px);
+}
+.dashnav__links li a:hover::after {
+  width: 100%;
+}
+
+/* Logout Button */
+.dashnav__logout-btn {
+  background: var(--logout-bg);
+  border: none;
+  padding: 0.6rem 1.5rem;
+  color: var(--nav-hover);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.dashnav__logout-btn:hover {
+  background: var(--logout-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Hamburger Icon */
+.dashnav__toggle {
+  display: none;
+  cursor: pointer;
+  font-size: 1.6rem;
+  color: var(--nav-text);
+}
+
+/* Mobile Only / Desktop Only */
+.mobile-only {
+  display: none;
+}
+.desktop-only {
+  display: inline-block;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dashnav {
+    flex-wrap: wrap;
+  }
+
+  .dashnav__toggle {
+    display: block;
+  }
+
+  .dashnav__links {
+    flex-direction: column;
+    width: 100%;
+    text-align: center;
+    background: var(--nav-bg-1);
+    position: absolute;
+    top: 100%;
+    left: 0;
+    transform: translateY(-200%);
+    transition: transform 0.4s ease-in-out;
+    box-shadow: inset 0 5px 10px rgba(0, 0, 0, 0.2);
+  }
+
+  .dashnav__links.open {
+    transform: translateY(0);
+  }
+
+  .dashnav__links li {
+    padding: 1rem 0;
+  }
+
+  .dashnav__links li a {
+    font-size: 1.2rem;
+  }
+
+  .dashnav__actions {
+    display: none;
+  }
+
+  .mobile-only {
+    display: block;
+    margin-top: 1rem;
+    width: 80%;
+    padding: 1rem;
+    font-size: 1rem;
+  }
+
+  .desktop-only {
+    display: none;
+  }
+}

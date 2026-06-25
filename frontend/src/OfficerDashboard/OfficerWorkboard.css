@@ -1,0 +1,143 @@
+/* General Layout & Typography */
+.workboard-section {
+    padding: 3rem 1.5rem;
+    background-color: #f8f9fa;
+    font-family: 'Inter', sans-serif;
+}
+
+.workboard-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+    text-align: center;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: #64748b;
+    margin-bottom: 2rem;
+}
+
+/* Kanban Board Layout */
+.kanban-board {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+}
+
+/* Kanban Column */
+.kanban-column {
+    flex: 1;
+    min-width: 300px;
+    background-color: #f1f5f9;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.column-title {
+    margin: 0 0 1.5rem;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #334155;
+    text-transform: capitalize;
+}
+
+.kanban-cards-container {
+    min-height: 100px;
+}
+
+/* Kanban Card */
+.kanban-card {
+    background-color: #ffffff;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 1rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: grab;
+}
+
+.kanban-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.kanban-card.breached {
+    border-left: 5px solid #ef4444; /* Red border for breached issues */
+}
+
+.card-title {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.card-detail-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.card-icon {
+    color: #94a3b8;
+}
+
+.sla-breached {
+    color: #ef4444;
+    font-weight: 600;
+}
+
+.sla-ok {
+    color: #22c55e;
+    font-weight: 600;
+}
+
+/* Resolve Button */
+.resolve-btn {
+    width: 100%;
+    padding: 0.6rem;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.resolve-btn:hover {
+    background-color: #1e40af;
+    transform: translateY(-2px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .kanban-board {
+        flex-direction: column;
+    }
+    
+    .kanban-column {
+        min-width: 100%;
+    }
+}

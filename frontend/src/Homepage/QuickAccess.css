@@ -1,0 +1,207 @@
+.quick-access {
+  background: linear-gradient(180deg, #f9fafb 0%, #ffffff 100%);
+  padding: 5rem 2rem;
+}
+
+.quick-access-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.qsection-title {
+  font-size: 2.6rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #154b88, #4781cc, #0682d4);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+  margin-bottom: 1rem;
+  display: inline-block;
+  animation: gradientMove 3s linear infinite;
+}
+
+@keyframes gradientMove {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.qsection-subtitle {
+  font-size: 1.15rem;
+  color: #31568a;
+  margin-bottom: 3.5rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.75;
+  text-align: center;
+  animation: fadeInUp 0.8s ease forwards;
+  opacity: 0;
+}
+
+/* Fade-in animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .qsection-title {
+    font-size: 2.2rem;
+  }
+
+  .qsection-subtitle {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+}
+
+.quick-access-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 18px;
+  padding: 2rem;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  position: relative;
+  cursor: pointer;
+  /* show clickable */
+  transition: all 0.35s ease;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+/* Add arrow indicator */
+.glass-card::after {
+  content: "→";
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  font-size: 1.3rem;
+  color: #2563eb;
+  opacity: 0;
+  transform: translateX(-5px);
+  transition: all 0.35s ease;
+}
+
+.glass-card:hover::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  padding: 2px;
+  background: linear-gradient(135deg, #2563eb, #06b6d4, #4e33ea);
+  background-size: 300% 300%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease, background-position 4s ease;
+}
+
+.icon-container {
+  background: linear-gradient(135deg, #e0f2fe, #f0f9ff);
+  width: 70px;
+  height: 70px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: #2563eb;
+  margin: 0 auto 1.2rem;
+  box-shadow: 0 6px 15px rgba(37, 99, 235, 0.15);
+}
+
+.card-content {
+  text-align: center;
+  padding: 0.5rem 0;
+}
+
+.card-content h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #2d3c5b, #325272);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.75rem;
+  position: relative;
+  display: inline-block;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+.card-content h3::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(135deg, #1c49a9, #1a6594);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.card-content h3:hover::after {
+  transform: scaleX(1);
+}
+
+.card-content p {
+  font-size: 1rem;
+  color: #425269;
+  line-height: 1.65;
+  max-width: 90%;
+  margin: 0 auto;
+  transition: color 0.3s ease;
+}
+
+.glass-card:hover .card-content p {
+  color: #1e293b;
+  /* darkens text slightly on hover */
+}
+
+/* Hover effects */
+.glass-card:hover .icon-container {
+  transform: rotate(1deg) scale(1.0);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.3);
+}
+
+.glass-card:hover::before {
+  opacity: 1;
+  background-position: 100% 0;
+}
+
+@media (max-width: 768px) {
+  .qsection-title {
+    font-size: 2.1rem;
+  }
+
+  .icon-container {
+    width: 60px;
+    height: 60px;
+    font-size: 1.6rem;
+  }
+}
